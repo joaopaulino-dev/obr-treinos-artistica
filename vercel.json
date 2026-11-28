@@ -19,16 +19,6 @@
   ],
   "rewrites": [
     {
-      "source": "/superteams",
-      "has": [
-        {
-          "type": "host",
-          "value": "obr-desafio-tecnico.vercel.app"
-        }
-      ],
-      "destination": "/desafio/superteams/index.html"
-    },
-    {
       "source": "/desafio-tecnico/superteams",
       "destination": "/desafio/superteams/index.html"
     },
