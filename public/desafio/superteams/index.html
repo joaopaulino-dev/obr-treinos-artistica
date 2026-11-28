@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#561111">
+<title>Super Teams | Resgate OBR 2026</title>
+<meta name="description" content="Pontuador do Super Teams do Resgate, Etapa Nacional da OBR 2026.">
+<link rel="icon" href="/assets/mascote-obr.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/estilo.css">
+<link rel="stylesheet" href="/desafio/desafio.css">
+<style>
+  .st-robo { display: grid; gap: 4px }
+  .st-robo-h { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 }
+  .st-robo-h h2 { font-size: 19px }
+  .st-sub-h { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; margin: 12px 0 2px }
+  .st-falhas { background: var(--bad-soft); border-radius: 10px; padding: 8px 10px; margin-top: 6px; border: 0 }
+  .st-livre { display: grid; gap: 8px; margin-top: 4px }
+  .st-membros { display: block; font-size: 12px; color: var(--muted); font-weight: 500 }
+  .st-links { display: flex; gap: 8px; flex-wrap: wrap }
+  .dt-rank.st summary, .dt-rank.st .cab { grid-template-columns: 34px minmax(0, 1fr) repeat(3, minmax(46px, auto)) }
+  .st-res-robo h3 { font-size: 13px; margin: 6px 0 2px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em }
+</style>
+</head>
+<body>
+
+<main class="wrap dt-wrap">
+  <header class="topbar">
+    <picture>
+      <source srcset="/assets/logo-obr-2026-branco.png" media="(prefers-color-scheme: dark)">
+      <img class="logo" src="/assets/logo-obr-2026-vinho.png" alt="OBR 2026" width="560" height="237">
+    </picture>
+    <div class="titles">
+      <span class="eyebrow">Etapa Nacional · Resgate</span>
+      <h1>Super Teams</h1>
+    </div>
+    <div class="dt-user" id="user" hidden>
+      <span class="dt-user-nome" id="userNome"></span>
+      <button class="back" type="button" id="sair">Sair</button>
+    </div>
+  </header>
+
+  <div class="st-links">
+    <a class="chip-btn" href="/desafio-tecnico">‹ Desafio Técnico</a>
+    <a class="chip-btn" href="/materiais/pdf/superteams-resgate-regras.pdf" target="_blank" rel="noopener">Regras (PDF)</a>
+  </div>
+
+  <nav class="dt-tabs" id="abasAdmin" hidden aria-label="Visão">
+    <button type="button" data-visao="admin" aria-pressed="true">Painel admin</button>
+    <button type="button" data-visao="juiz" aria-pressed="false">Pontuar</button>
+  </nav>
+
+  <!-- login -->
+  <section class="panel dt-login" id="login" aria-labelledby="loginH" hidden>
+    <div>
+      <h2 id="loginH">Entrar</h2>
+      <p class="hint">Mesmo login e senha do pontuador do Desafio Técnico.</p>
+    </div>
+    <form id="loginForm" class="dt-login-form" novalidate>
+      <div><label for="loginUser">Login</label>
+        <input id="loginUser" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></div>
+      <div><label for="loginSenha">Senha</label>
+        <input id="loginSenha" type="password" autocomplete="current-password" required></div>
+      <button class="btn primary" type="submit" id="entrar">Entrar</button>
+    </form>
+    <p class="dt-erro" id="loginErro" role="alert" hidden></p>
+  </section>
+
+  <!-- juiz: escolha do time -->
+  <section class="panel" id="setup" aria-labelledby="setupH" hidden>
+    <div class="dt-head">
+      <h2 id="setupH">Nova rodada</h2>
+      <span class="dt-pend" id="pendentes" hidden></span>
+    </div>
+    <div class="dt-campo">
+      <label for="busca" class="dt-rot">Super Team</label>
+      <input id="busca" type="search" placeholder="Buscar time ou equipe" autocomplete="off">
+      <div class="dt-times" id="times" role="listbox" aria-label="Super Teams do Resgate"></div>
+    </div>
+    <details class="st-livre-d">
+      <summary class="hint">O time não está na lista? Digite o nome</summary>
+      <div class="st-livre">
+        <input id="livreNome" maxlength="80" placeholder="Nome do Super Team">
+        <input id="livreEquipes" maxlength="300" placeholder="Equipes do time (opcional)">
+        <button class="btn" type="button" id="livreUsar">Usar este time</button>
+      </div>
+    </details>
+    <p class="hint">1 rodada por time, até 8 minutos contando calibração. Rodada já pontuada só é refeita se o admin apagar.</p>
+    <div class="dt-acoes">
+      <button class="btn" type="button" id="noShow" disabled>No-show (0 pontos)</button>
+      <button class="btn primary" type="button" id="iniciar" disabled>Começar a pontuar</button>
+    </div>
+  </section>
+
+  <!-- juiz: pontuação -->
+  <div class="dt-pontuar" id="pontuar" hidden>
+    <section class="dt-barra" aria-label="Rodada em andamento">
+      <div class="dt-barra-info"><strong id="pTime"></strong><span id="pMeta"></span></div>
+      <div class="dt-timer" id="timer">
+        <span class="dt-relogio" id="relogio" aria-live="off">8:00</span>
+        <button class="dt-play" type="button" id="play" aria-label="Iniciar o tempo">▶</button>
+      </div>
+      <div class="dt-total"><span id="pTotal">0</span><small>pts</small></div>
+      <div class="dt-tempo-barra"><i id="tempoBarra"></i></div>
+    </section>
+    <p class="dt-esgotado" id="esgotado" role="alert" hidden>Tempo esgotado: a rodada terminou. Confira os itens e envie.</p>
+
+    <section class="panel st-robo" aria-labelledby="hA">
+      <div class="st-robo-h"><h2 id="hA">Robô A · guia</h2><span class="dt-sub" id="subA">0 pts</span></div>
+      <div class="dt-lista" id="itensA"></div>
+    </section>
+    <section class="panel st-robo" aria-labelledby="hB">
+      <div class="st-robo-h"><h2 id="hB">Robô B · resgate</h2><span class="dt-sub" id="subB">0 pts</span></div>
+      <div class="dt-lista" id="itensB"></div>
+    </section>
+    <p class="hint">Ladrilho final: 60 pontos menos 5 por falha de progresso daquele robô (mínimo 10). Falha do robô A: volta ao ladrilho inicial. Falha do robô B: volta ao último marcador alcançado. Cada item conta uma vez só, mesmo se repetido depois de uma falha.</p>
+
+    <div class="dt-rodape">
+      <button class="btn" type="button" id="cancelar">Cancelar rodada</button>
+      <button class="btn primary" type="button" id="fim">Fim da rodada · revisar</button>
+    </div>
+  </div>
+
+  <!-- admin -->
+  <div class="dt-admin" id="admin" hidden>
+    <section class="dt-kpis" id="kpis"></section>
+    <section class="panel" aria-labelledby="rkH">
+      <div class="dt-head dt-head-wrap"><h2 id="rkH">Ranking do Super Teams</h2></div>
+      <div class="dt-ferr">
+        <button class="chip-btn" type="button" id="expandir">Expandir tudo</button>
+        <button class="chip-btn" type="button" id="atualizar">Atualizar</button>
+        <span class="dt-ferr-sep"></span>
+        <button class="chip-btn pdf" type="button" data-baixar="xlsx">Baixar XLSX</button>
+        <button class="chip-btn pdf" type="button" data-baixar="csv">CSV</button>
+      </div>
+      <p class="hint">Nota = Robô A + Robô B. Empate: menos falhas de progresso (A + B somadas) e depois menor tempo da rodada. Toque num time para ver o que o juiz pontuou.</p>
+      <div class="dt-rank st" id="ranking"></div>
+    </section>
+  </div>
+
+  <p class="foot">OBR 2026 · Super Teams do Resgate · regras divulgadas pela organização em 28/11</p>
+</main>
+
+<dialog class="dt-dialog" id="revisao" aria-labelledby="revH">
+  <form method="dialog" class="dt-dialog-in">
+    <h2 id="revH">Revisar e enviar</h2>
+    <div id="revCorpo"></div>
+    <div class="dt-acoes">
+      <button class="btn" value="voltar" type="submit">Voltar e corrigir</button>
+      <button class="btn primary" value="enviar" type="submit">Confirmar e enviar</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="dt-toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script type="module" src="/desafio/superteams/st.js"></script>
+</body>
+</html>
