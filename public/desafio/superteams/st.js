@@ -400,8 +400,31 @@ async function baixar(tipo) {
   } catch (e) { toast(e.message, true); }
 }
 
+/* ---------- abertura ---------- */
+function abertura() {
+  const ab = $("abertura");
+  let visto = false;
+  try { visto = sessionStorage.getItem("st-abertura") === "1"; } catch {}
+  if (visto || new URLSearchParams(location.search).has("sem-abertura")) return Promise.resolve();
+  ab.hidden = false;
+  document.body.style.overflow = "hidden";
+  return new Promise((ok) => {
+    let fechado = false;
+    const fechar = () => {
+      if (fechado) return; fechado = true;
+      try { sessionStorage.setItem("st-abertura", "1"); } catch {}
+      ab.classList.add("saindo");
+      setTimeout(() => { ab.hidden = true; document.body.style.overflow = ""; ok(); }, 550);
+    };
+    ab.addEventListener("click", fechar);
+    document.addEventListener("keydown", fechar, { once: true });
+    setTimeout(fechar, 6500);
+  });
+}
+
 /* ---------- início ---------- */
 (async function () {
+  await abertura();
   if (!st.sessao) return mostrar("login");
   try { await iniciarLogado(); } catch (e) { toast(e.message, true); }
 })();

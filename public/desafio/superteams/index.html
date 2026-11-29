@@ -23,9 +23,74 @@
   .st-links { display: flex; gap: 8px; flex-wrap: wrap }
   .dt-rank.st summary, .dt-rank.st .cab { grid-template-columns: 34px minmax(0, 1fr) repeat(3, minmax(46px, auto)) }
   .st-res-robo h3 { font-size: 13px; margin: 6px 0 2px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em }
+  /* abertura do Super Teams */
+  .st-uniao { grid-row: 2; align-self: center; width: min(78vw, 46vh, 420px); height: auto; overflow: visible }
+  .st-r { transform-box: fill-box; transform-origin: center; opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.6);
+    filter: drop-shadow(0 0 10px var(--c)); animation: st-chega .9s cubic-bezier(.25, 1.25, .45, 1) var(--d) forwards, st-pula .5s ease-in-out 2.3s 2 alternate }
+  @keyframes st-chega { to { opacity: 1; transform: none } }
+  @keyframes st-pula { to { translate: 0 -8px } }
+  .st-hexa { fill: rgba(255,255,255,.04); stroke: #FDE68A; stroke-width: 4; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: ab-linha .8s ease-out 1.3s forwards }
+  .st-raio { fill: none; stroke: rgba(253,230,138,.75); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: ab-linha .45s ease-out var(--d) forwards }
+  .st-nucleo { transform-box: fill-box; transform-origin: center; opacity: 0; animation: ab-pop .5s cubic-bezier(.3, 1.8, .5, 1) 2.2s forwards, st-bate 1.2s ease-in-out 2.9s infinite }
+  .st-nucleo circle { fill: #FDE68A; filter: drop-shadow(0 0 16px #F59E0B) }
+  @keyframes st-bate { 50% { scale: 1.12 } }
+  .st-onda { fill: none; stroke: #FDE68A; stroke-width: 3; opacity: 0; transform-box: fill-box; transform-origin: center; animation: st-onda 1.8s ease-out 2.3s infinite }
+  @keyframes st-onda { 0% { opacity: .8; transform: scale(.5) } 100% { opacity: 0; transform: scale(2.6) } }
+  @media (min-width: 800px) and (min-aspect-ratio: 1/1) { .st-uniao { grid-row: 1; width: min(42vw, 70vh, 520px) } }
 </style>
 </head>
 <body>
+
+<!-- abertura: times que chegam de todos os lados e se unem num só -->
+<div class="ab" id="abertura" role="dialog" aria-label="Abertura do Super Teams" hidden>
+  <svg class="ab-pista" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <pattern id="abGrade" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1.5"/></pattern>
+      <radialGradient id="abLuz" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#A3302B" stop-opacity=".9"/><stop offset="1" stop-color="#2A0707" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="400" height="800" fill="url(#abGrade)"/><rect width="400" height="800" fill="url(#abLuz)"/>
+  </svg>
+  <div class="ab-palco">
+    <svg class="st-uniao" viewBox="-40 -40 380 380" aria-hidden="true">
+      <circle class="st-onda" cx="150" cy="150" r="60"/>
+      <polygon class="st-hexa" pathLength="1" points="150.0,50.0 236.6,100.0 236.6,200.0 150.0,250.0 63.4,200.0 63.4,100.0"/>
+      <path class="st-raio" pathLength="1" d="M150.0 50.0 L150 150" style="--d:1.75s"/><path class="st-raio" pathLength="1" d="M236.6 100.0 L150 150" style="--d:1.81s"/><path class="st-raio" pathLength="1" d="M236.6 200.0 L150 150" style="--d:1.87s"/><path class="st-raio" pathLength="1" d="M150.0 250.0 L150 150" style="--d:1.93s"/><path class="st-raio" pathLength="1" d="M63.4 200.0 L150 150" style="--d:1.99s"/><path class="st-raio" pathLength="1" d="M63.4 100.0 L150 150" style="--d:2.05s"/>
+      <g class="st-nucleo"><circle cx="150" cy="150" r="30"/>
+        <path d="M150 166 C 128 152 132 134 143 136 C 147 137 149 140 150 143 C 151 140 153 137 157 136 C 168 134 172 152 150 166 Z" fill="#7A1C1C"/></g>
+      <g transform="translate(150.0 50.0)"><g class="st-r" style="--dx:0px;--dy:-260px;--d:0.15s;--c:#F59E0B">
+        <rect x="-17" y="-17" width="34" height="34" rx="8" fill="#F59E0B" stroke="#FFF7E6" stroke-width="2.5"/>
+        <circle cx="-6" cy="-4" r="3.4" fill="#2A0707"/><circle cx="6" cy="-4" r="3.4" fill="#2A0707"/>
+        <path d="M-7 6 Q0 11 7 6" fill="none" stroke="#2A0707" stroke-width="2.4" stroke-linecap="round"/></g></g>
+      <g transform="translate(236.6 100.0)"><g class="st-r" style="--dx:225px;--dy:-130px;--d:0.32s;--c:#14B8A6">
+        <rect x="-17" y="-17" width="34" height="34" rx="8" fill="#14B8A6" stroke="#FFF7E6" stroke-width="2.5"/>
+        <circle cx="-6" cy="-4" r="3.4" fill="#2A0707"/><circle cx="6" cy="-4" r="3.4" fill="#2A0707"/>
+        <path d="M-7 6 Q0 11 7 6" fill="none" stroke="#2A0707" stroke-width="2.4" stroke-linecap="round"/></g></g>
+      <g transform="translate(236.6 200.0)"><g class="st-r" style="--dx:225px;--dy:130px;--d:0.49s;--c:#EC4899">
+        <rect x="-17" y="-17" width="34" height="34" rx="8" fill="#EC4899" stroke="#FFF7E6" stroke-width="2.5"/>
+        <circle cx="-6" cy="-4" r="3.4" fill="#2A0707"/><circle cx="6" cy="-4" r="3.4" fill="#2A0707"/>
+        <path d="M-7 6 Q0 11 7 6" fill="none" stroke="#2A0707" stroke-width="2.4" stroke-linecap="round"/></g></g>
+      <g transform="translate(150.0 250.0)"><g class="st-r" style="--dx:0px;--dy:260px;--d:0.66s;--c:#22C55E">
+        <rect x="-17" y="-17" width="34" height="34" rx="8" fill="#22C55E" stroke="#FFF7E6" stroke-width="2.5"/>
+        <circle cx="-6" cy="-4" r="3.4" fill="#2A0707"/><circle cx="6" cy="-4" r="3.4" fill="#2A0707"/>
+        <path d="M-7 6 Q0 11 7 6" fill="none" stroke="#2A0707" stroke-width="2.4" stroke-linecap="round"/></g></g>
+      <g transform="translate(63.4 200.0)"><g class="st-r" style="--dx:-225px;--dy:130px;--d:0.83s;--c:#3B82F6">
+        <rect x="-17" y="-17" width="34" height="34" rx="8" fill="#3B82F6" stroke="#FFF7E6" stroke-width="2.5"/>
+        <circle cx="-6" cy="-4" r="3.4" fill="#2A0707"/><circle cx="6" cy="-4" r="3.4" fill="#2A0707"/>
+        <path d="M-7 6 Q0 11 7 6" fill="none" stroke="#2A0707" stroke-width="2.4" stroke-linecap="round"/></g></g>
+      <g transform="translate(63.4 100.0)"><g class="st-r" style="--dx:-225px;--dy:-130px;--d:1.00s;--c:#A855F7">
+        <rect x="-17" y="-17" width="34" height="34" rx="8" fill="#A855F7" stroke="#FFF7E6" stroke-width="2.5"/>
+        <circle cx="-6" cy="-4" r="3.4" fill="#2A0707"/><circle cx="6" cy="-4" r="3.4" fill="#2A0707"/>
+        <path d="M-7 6 Q0 11 7 6" fill="none" stroke="#2A0707" stroke-width="2.4" stroke-linecap="round"/></g></g>
+    </svg>
+    <div class="ab-texto">
+      <img class="ab-logo" src="/assets/logo-obr-2026-branco.png" alt="OBR 2026" width="560" height="237">
+      <p class="ab-k">Etapa Nacional · Resgate</p>
+      <h1 class="ab-titulo"><span>Super</span> <span>Teams</span></h1>
+      <p class="ab-sub">Times diferentes, uma missão só</p>
+    </div>
+  </div>
+  <button class="ab-pular" type="button" id="abPular">Toque para começar</button>
+</div>
 
 <main class="wrap dt-wrap">
   <header class="topbar">
