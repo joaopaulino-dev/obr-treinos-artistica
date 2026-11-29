@@ -76,18 +76,13 @@
       <span class="dt-pend" id="pendentes" hidden></span>
     </div>
     <div class="dt-campo">
-      <label for="busca" class="dt-rot">Super Team</label>
-      <input id="busca" type="search" placeholder="Buscar time ou equipe" autocomplete="off">
-      <div class="dt-times" id="times" role="listbox" aria-label="Super Teams do Resgate"></div>
+      <label for="livreNome" class="dt-rot">Nome do time</label>
+      <input id="livreNome" maxlength="80" placeholder="Ex.: Super Team A" autocomplete="off">
     </div>
-    <details class="st-livre-d">
-      <summary class="hint">O time não está na lista? Digite o nome</summary>
-      <div class="st-livre">
-        <input id="livreNome" maxlength="80" placeholder="Nome do Super Team">
-        <input id="livreEquipes" maxlength="300" placeholder="Equipes do time (opcional)">
-        <button class="btn" type="button" id="livreUsar">Usar este time</button>
-      </div>
-    </details>
+    <div class="dt-campo">
+      <label for="livreEquipes" class="dt-rot">Equipes do time (opcional)</label>
+      <input id="livreEquipes" maxlength="300" placeholder="Ex.: Equipe 1 · Equipe 2" autocomplete="off">
+    </div>
     <p class="hint">1 rodada por time, até 8 minutos contando calibração. Rodada já pontuada só é refeita se o admin apagar.</p>
     <div class="dt-acoes">
       <button class="btn" type="button" id="noShow" disabled>No-show (0 pontos)</button>

@@ -93,36 +93,20 @@ async function abrirJuiz() {
 }
 const feita = (time) => st.rodadas.find((r) => r.time === time);
 
+function lerEscolha() {
+  st.escolha = { time: $("livreNome").value.replace(/\s+/g, " ").trim(), equipes: $("livreEquipes").value.trim() };
+}
 function renderSetup() {
-  const e = st.escolha, q = norm($("busca").value);
-  const lista = st.times.filter((t) => !q || norm(t.nome).includes(q) || t.equipes.some((x) => norm(x.equipe).includes(q)));
-  const livre = e.time && !st.times.some((t) => t.nome === e.time);
-  const linhas = lista.map((t) => {
-    const f = feita(t.nome);
-    const badge = !f ? '<span class="dt-badge">a pontuar</span>' : f.noShow ? '<span class="dt-badge ns">no-show</span>' : `<span class="dt-badge ok">${fmt(f.pontos)} pts</span>`;
-    return `<button type="button" class="dt-time" role="option" data-time="${esc(t.nome)}" aria-selected="${e.time === t.nome}" ${f ? "disabled" : ""}>
-      <span><span class="nm">${esc(t.nome)}</span><span class="st-membros">${t.equipes.map((x) => `${esc(x.equipe)} (N${x.nivel})`).join(" · ")}</span></span><span class="dt-badges">${badge}</span></button>`;
-  });
-  if (livre) linhas.unshift(`<button type="button" class="dt-time" role="option" aria-selected="true"><span><span class="nm">${esc(e.time)}</span><span class="st-membros">${esc(e.equipes || "time digitado")}</span></span><span class="dt-badges"><span class="dt-badge">a pontuar</span></span></button>`);
-  $("times").innerHTML = linhas.length ? linhas.join("")
-    : `<p class="dt-vazio">${st.times.length ? "Nenhum time com esse nome." : "Os times do Super Teams ainda não foram sorteados. Digite o nome do time abaixo."}</p>`;
-  const pronto = !!e.time && !feita(e.time);
+  lerEscolha();
+  const pronto = st.escolha.time.length >= 2;
   $("iniciar").disabled = !pronto; $("noShow").disabled = !pronto;
   const pend = ls.get(K.pend, []);
   $("pendentes").hidden = !pend.length;
   $("pendentes").textContent = `${pend.length} envio(s) pendente(s)`;
 }
-$("busca").addEventListener("input", renderSetup);
-$("times").addEventListener("click", (ev) => {
-  const b = ev.target.closest("button[data-time]"); if (!b || b.disabled) return;
-  st.escolha = { time: b.dataset.time, equipes: "" }; renderSetup();
-});
-$("livreUsar").addEventListener("click", () => {
-  const nome = $("livreNome").value.replace(/\s+/g, " ").trim();
-  if (nome.length < 2) { toast("Digite o nome do time.", true); return; }
-  if (feita(nome)) { toast("Esse time já foi pontuado.", true); return; }
-  st.escolha = { time: nome, equipes: $("livreEquipes").value.trim() }; renderSetup();
-});
+$("livreNome").addEventListener("input", renderSetup);
+$("livreEquipes").addEventListener("input", renderSetup);
+const jaFeita = () => { if (!feita(st.escolha.time)) return false; toast("Esse time já foi pontuado. Peça ao admin para apagar se precisar refazer.", true); return true; };
 
 function novaRodada(noShow = false) {
   return {
@@ -132,8 +116,9 @@ function novaRodada(noShow = false) {
     timer: { acumuladoMs: 0, inicioTs: null, alarmou: false },
   };
 }
-$("iniciar").addEventListener("click", () => { st.r = novaRodada(); salvar(); mostrar("pontuar"); renderPontuar(); atualizarTimer(); });
+$("iniciar").addEventListener("click", () => { lerEscolha(); if (jaFeita()) return; st.r = novaRodada(); salvar(); mostrar("pontuar"); renderPontuar(); atualizarTimer(); });
 $("noShow").addEventListener("click", () => {
+  lerEscolha(); if (jaFeita()) return;
   if (!confirm(`Registrar NO-SHOW de ${st.escolha.time}?\nA rodada fica com 0 pontos.`)) return;
   enviar(novaRodada(true));
 });
@@ -164,7 +149,7 @@ function htmlRobo(k) {
 function renderPontuar() {
   const r = st.r; if (!r) return;
   $("pTime").textContent = r.time;
-  $("pMeta").textContent = r.equipes || (st.times.find((t) => t.nome === r.time)?.equipes.map((x) => x.equipe).join(" · ") ?? "");
+  $("pMeta").textContent = r.equipes || "";
   $("itensA").innerHTML = htmlRobo("A");
   $("itensB").innerHTML = htmlRobo("B");
   const c = calcular(r.dados);
@@ -277,7 +262,7 @@ $("revisao").addEventListener("close", () => { if ($("revisao").returnValue === 
 
 async function enviar(r) {
   const payload = { time: r.time, equipes: r.equipes, envio: r.envio, dados: normalizar(r.dados) };
-  const limpar = () => { if (st.r && st.r.envio === r.envio) { st.r = null; salvar(); } pararTimer(); st.escolha = { time: null, equipes: "" }; $("busca").value = ""; };
+  const limpar = () => { if (st.r && st.r.envio === r.envio) { st.r = null; salvar(); } pararTimer(); $("livreNome").value = ""; $("livreEquipes").value = ""; lerEscolha(); };
   try {
     const j = await api("stRegistrar", payload);
     st.rodadas = j.rodadas;
@@ -327,12 +312,11 @@ function renderAdmin() {
   const linhas = ranking(D.rodadas);
   $("kpis").innerHTML = [
     [D.rodadas.length, "rodadas pontuadas"],
-    [`${D.rodadas.length}/${Math.max(D.times.length, D.rodadas.length)}`, "times com nota"],
+    [D.rodadas.filter((r) => !r.noShow).length, "times com nota"],
     [D.rodadas.filter((r) => r.noShow).length, "no-shows"],
     [linhas[0] && !linhas[0].noShow ? fmt(linhas[0].pontos) : "–", "maior nota"],
   ].map(([v, t]) => `<div class="dt-kpi"><b>${v}</b><span>${t}</span></div>`).join("");
   $("expandir").textContent = A.todos ? "Recolher tudo" : "Expandir tudo";
-  const pendentes = D.times.filter((t) => !D.rodadas.some((r) => r.time === t.nome));
   $("ranking").innerHTML = `<div class="cab"><span>#</span><span>Time</span><span>Falhas</span><span>Tempo</span><span>Total</span></div>` + linhas.map((l) => {
     const c = calcular(l.dados);
     const meta = `${esc(l.equipes)}${l.equipes ? " · " : ""}juiz ${esc(l.juizNome || l.juiz)} · ${hora(l.criadoEm)}`;
@@ -343,7 +327,7 @@ function renderAdmin() {
       <div class="dt-det"><div class="dt-card">${resumoHTML(c, meta)}
         <button class="dt-apagar" type="button" data-apagar="${l.id}" data-rot="${esc(l.time)}">Apagar rodada</button></div></div>
     </details>`;
-  }).join("") + pendentes.map((t) => `<details><summary><span class="pos">–</span><span class="nm">${esc(t.nome)}</span><span class="col">–</span><span class="col">–</span><span class="col best">–</span></summary></details>`).join("");
+  }).join("") + (linhas.length ? "" : '<p class="dt-vazio">Nenhuma rodada ainda.</p>');
 }
 $("ranking").addEventListener("toggle", (ev) => {
   const d = ev.target; if (!d.dataset?.time) return;
