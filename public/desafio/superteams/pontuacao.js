@@ -7,12 +7,9 @@ export const TEMPO_RODADA_SEG = 8 * 60; // 1 rodada de até 8 minutos, contando 
 // Ladrilho final: 60 − 5 por falha de progresso DAQUELE robô, nunca abaixo de 10.
 export const FINAL_MAX = 60, FINAL_POR_FALHA = 5, FINAL_MIN = 10;
 
-// Perigos do percurso, pontuados como no Manual de Regras do Resgate Nacional 2026 (por superação).
+// Itens contados por superação (gap, redutor e rampa não pontuam no Super Teams).
 export const PERIGOS = [
-  { id: "gap", nome: "Gap superado", pontos: 10 },
-  { id: "redutor", nome: "Redutor de velocidade superado", pontos: 10 },
-  { id: "rampa", nome: "Rampa superada", pontos: 10 },
-  { id: "intersecao", nome: "Outra interseção superada (fora das AIs da lista)", pontos: 20 },
+  { id: "intersecao", nome: "Outra interseção superada (fora das AIs da lista)", pontos: 10 },
 ];
 
 // tipo "sim": pontua uma vez; "final": ladrilho final (depende das falhas); "opcao" com info: só registro.

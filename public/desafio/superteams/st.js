@@ -143,7 +143,7 @@ function htmlRobo(k) {
     return `<div class="dt-item"><span class="nm">${esc(p.nome)}<small>${p.pontos} pts cada${n ? ` · ${n * p.pontos} pts` : ""}</small></span>${stepper(`${k}.p.${p.id}`, n)}</div>`;
   }).join("");
   const f = r.falhas || 0;
-  return `${itens}<p class="st-sub-h">Perigos do percurso (Manual Nacional)</p>${perigos}
+  return `${itens}<p class="st-sub-h">Outras interseções</p>${perigos}
     <div class="dt-item st-falhas"><span class="nm">Falhas de progresso do robô ${k}<small>−5 no ladrilho final (mín. 10)${f ? ` · final vale ${pontosFinal(f)}` : ""}</small></span>${stepper(`${k}.falhas`, f)}</div>`;
 }
 function renderPontuar() {
