@@ -380,6 +380,11 @@
   let i = 0, tF, tR;
   const abrir = (e) => {
     e.preventDefault();
+    try {
+      const b = JSON.stringify({ acao: "clique", alvo: "resultados" });
+      if (!(navigator.sendBeacon && navigator.sendBeacon("/api/sugestoes", new Blob([b], { type: "application/json" }))))
+        fetch("/api/sugestoes", { method: "POST", headers: { "Content-Type": "application/json" }, body: b, keepalive: true }).catch(() => {});
+    } catch (_) {}
     i = 0; frase.textContent = frases[0];
     modal.classList.remove("ativo"); void modal.offsetWidth; modal.classList.add("ativo");
     if (modal.showModal) modal.showModal(); else modal.setAttribute("open", "");

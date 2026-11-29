@@ -1,18 +1,37 @@
 // GET  /api/sugestoes                                              sugestões visíveis + lista de equipes
 // POST /api/sugestoes  { acao: "criar", titulo, descricao, categoria, equipe }
 // POST /api/sugestoes  { acao: "votar" | "desvotar", id, equipe }  (equipe = "Modalidade|Nome")
+// POST /api/sugestoes  { acao: "clique", alvo }    conta um clique (ex.: card "Resultados e classificados")
+// GET  /api/sugestoes?cliques=<alvo>               { alvo, total, aparelhos, ultimo }
+// (fica aqui porque o plano da Vercel limita o número de funções em api/)
 import { erro } from "../lib/regras.js";
 import { comBanco, emTransacaoChave } from "../lib/db.js";
 import { validarSugestao, equipeOuErro, idValido, listarSugestoes, listaEquipes, VOTOS_POR_EQUIPE, PALAVRAS_MAX } from "../lib/sugestoes.js";
 import { responderErro, corpo, origemDe } from "../lib/http.js";
 
+const ALVOS = ["resultados"];
+const alvoValido = (a) => { if (!ALVOS.includes(a)) throw erro(400, "Alvo desconhecido."); return a; };
+
 const resposta = (sugestoes) => ({ sugestoes, equipes: listaEquipes(), votosPorEquipe: VOTOS_POR_EQUIPE, palavrasMax: PALAVRAS_MAX });
 
 export default async function handler(req, res) {
   try {
+    if (req.method === "GET" && req.query?.cliques) {
+      const alvo = alvoValido(req.query.cliques);
+      const { rows } = await comBanco((pool) => pool.query(
+        "SELECT count(*)::int AS total, count(DISTINCT origem)::int AS aparelhos, max(em) AS ultimo FROM cliques WHERE alvo = $1", [alvo]));
+      res.setHeader("Cache-Control", "no-store");
+      return res.status(200).json({ alvo, ...rows[0] });
+    }
     if (req.method === "GET") return res.status(200).json(resposta(await comBanco((pool) => listarSugestoes(pool))));
     if (req.method !== "POST") return res.status(405).json({ erro: "Use GET ou POST." });
     const b = corpo(req);
+
+    if (b.acao === "clique") {
+      const alvo = alvoValido(b.alvo);
+      await comBanco((pool) => pool.query("INSERT INTO cliques (alvo, origem) VALUES ($1, $2)", [alvo, origemDe(req)]));
+      return res.status(204).end();
+    }
 
     if (b.acao === "criar") {
       const s = validarSugestao(b);
