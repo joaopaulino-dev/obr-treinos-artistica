@@ -33,6 +33,16 @@
     <p class="hero-eyebrow">Etapa Nacional · João Pessoa/PB · 23 a 29/11</p>
   </header>
 
+  <a class="sg-destaque st-topo ans-card" href="#resultados" id="ansCard" role="button" aria-haspopup="dialog">
+    <span class="sg-d-top">
+      <span class="sg-d-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
+      </span>
+      <span class="sg-d-t"><span class="st-conv-tag">Etapa Nacional · Resgate e Artística</span><strong>Resultados e classificados <span class="tag-at">Novo</span></strong><span class="sub">Confira quem foi premiado e quem se classificou</span></span>
+      <span class="sg-d-cta">Ver ›</span>
+    </span>
+  </a>
+
   <section class="stc" id="stCena" data-modo="res" aria-label="Super Teams do Resgate e da Artística">
     <svg class="stc-cena" viewBox="0 0 360 180" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
       <defs>
@@ -337,7 +347,54 @@
     </div>
   </div>
 </aside>
+<dialog class="modal ans-modal" id="ansModal" aria-labelledby="ansTit">
+  <div class="modal-in ans-in">
+    <svg class="ans-cena" viewBox="0 0 240 150" aria-hidden="true">
+      <g class="ans-chao"><rect x="0" y="128" width="240" height="22" fill="var(--accent-soft)"/></g>
+      <g class="ans-trofeu" transform="translate(190 100) scale(1.5)">
+        <path d="M-10 -14h20v8a10 10 0 0 1-20 0Z" fill="#F2C94C" stroke="#B8860B" stroke-width="1.5"/>
+        <path d="M-3 4h6v8h-6zM-9 12h18v5h-18z" fill="#B8860B"/>
+        <text class="ans-cad" x="0" y="-22" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="16" fill="var(--accent)">?</text>
+      </g>
+      <g transform="translate(70 88) scale(1.4)"><g class="ans-robo"><g class="ans-tremor"><use href="#stRobo" color="#7A1C1C"/></g></g></g>
+    </svg>
+    <div class="ans-balao" aria-live="polite"><strong id="ansTit">Opa, opa, opa! ✋</strong><p id="ansFrase">Achou que ia ver os resultados assim, de graça? 😏</p></div>
+    <div class="ans-resp" aria-hidden="true"><i></i><span id="ansResp">inspira…</span></div>
+    <button class="btn primary" id="ansOk" type="button">Tá bom, eu espero 😅</button>
+  </div>
+</dialog>
+
 <script src="/equipe.js"></script>
+<script>
+(() => {
+  // "Pegadinha": o card de resultados abre um robô pedindo calma.
+  const card = document.getElementById("ansCard"), modal = document.getElementById("ansModal");
+  const frase = document.getElementById("ansFrase"), resp = document.getElementById("ansResp");
+  const frases = [
+    "Achou que ia ver os resultados assim, de graça? 😏",
+    "Segura a ansiedade aí! Os juízes ainda estão somando os pontos 🧮",
+    "Nem eu sei ainda… e olha que eu sou o robô daqui 🤖",
+    "Respira fundo, toma uma água e torce pelo seu time 💧",
+    "Os resultados saem na cerimônia de encerramento. Até lá: calma! 🏆",
+  ];
+  let i = 0, tF, tR;
+  const abrir = (e) => {
+    e.preventDefault();
+    i = 0; frase.textContent = frases[0];
+    modal.classList.remove("ativo"); void modal.offsetWidth; modal.classList.add("ativo");
+    if (modal.showModal) modal.showModal(); else modal.setAttribute("open", "");
+    clearInterval(tF); clearInterval(tR);
+    tF = setInterval(() => { i = (i + 1) % frases.length; frase.textContent = frases[i]; }, 3200);
+    let r = 0; resp.textContent = "inspira…";
+    tR = setInterval(() => { r ^= 1; resp.textContent = r ? "expira…" : "inspira…"; }, 2000);
+  };
+  const fechar = () => { clearInterval(tF); clearInterval(tR); modal.classList.remove("ativo"); if (modal.close) modal.close(); else modal.removeAttribute("open"); };
+  card.addEventListener("click", abrir);
+  document.getElementById("ansOk").addEventListener("click", fechar);
+  modal.addEventListener("close", () => { clearInterval(tF); clearInterval(tR); });
+  modal.addEventListener("click", (e) => { if (e.target === modal) fechar(); });
+})();
+</script>
 <script>
 (() => {
   // Abertura: some sozinha pelo CSS; clique/tecla pula. Só toca uma vez por sessão.

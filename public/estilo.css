@@ -711,3 +711,27 @@ html.embed #adminSair, html.embed #agendaSair { display: none }
 .st-crono-l small { font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere }
 .st-crono-l em { font-style: normal; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); justify-self: start }
 .st-crono-l li.minha { border-color: var(--accent); background: var(--accent-soft) }
+
+/* Pegadinha "Resultados e classificados": robô pedindo calma */
+.ans-card { margin-bottom: 0 }
+.ans-in { text-align: center; justify-items: center }
+.ans-cena { width: 100%; max-width: 320px; height: auto; overflow: visible }
+.ans-balao { position: relative; background: var(--accent-soft); border-radius: 16px; padding: 12px 16px; max-width: 360px; width: 100% }
+.ans-balao::before { content: ""; position: absolute; top: -9px; left: 30%; border: 10px solid transparent; border-top: 0; border-bottom-color: var(--accent-soft) }
+.ans-balao strong { display: block; font-family: var(--font-d); font-size: 20px; color: var(--accent) }
+.ans-balao p { margin: 4px 0 0; min-height: 2.9em; font-size: 15px }
+.ans-resp { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13.5px }
+.ans-resp i { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); opacity: .5; animation: ans-resp 4s ease-in-out infinite }
+.ans-modal.ativo .ans-robo { animation: ans-chega .9s cubic-bezier(.2,.8,.3,1.2) both, ans-pula 1.6s ease-in-out .9s infinite }
+.ans-modal.ativo .ans-tremor { animation: ans-tremor .12s linear .9s 6 }
+.ans-modal.ativo .ans-balao { animation: ans-pop .4s cubic-bezier(.2,.8,.3,1.4) .8s both }
+.ans-modal.ativo .ans-cad { animation: ans-pisca 1.2s ease-in-out infinite }
+.ans-modal.ativo .ans-trofeu { animation: ans-foge 2.4s ease-in-out 1.2s infinite }
+@keyframes ans-chega { from { transform: translateX(-120px) } to { transform: none } }
+@keyframes ans-pula { 0%, 100% { transform: none } 50% { transform: translateY(-6px) } }
+@keyframes ans-tremor { 0%, 100% { transform: none } 25% { transform: translateX(-2px) rotate(-3deg) } 75% { transform: translateX(2px) rotate(3deg) } }
+@keyframes ans-pop { from { opacity: 0; transform: scale(.7) } to { opacity: 1; transform: none } }
+@keyframes ans-pisca { 50% { opacity: .2 } }
+@keyframes ans-foge { 0%, 100% { transform: translate(190px, 100px) scale(1.5) } 50% { transform: translate(202px, 100px) scale(1.5) } }
+@keyframes ans-resp { 0%, 100% { transform: scale(.7) } 50% { transform: scale(1.5) } }
+@media (prefers-reduced-motion: reduce) { .ans-modal.ativo * , .ans-resp i { animation: none !important } }
