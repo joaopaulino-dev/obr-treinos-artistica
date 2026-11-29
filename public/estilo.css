@@ -22,6 +22,19 @@
   --note: #3A2D14; --note-ink: #F4CF8C;
   --bad: #FF8A7E; --bad-soft: #3D1A17; --bad-line: #7A2D26;
   color-scheme: dark } }
+/* Impressão sempre em fundo branco (mesmo com o aparelho no modo escuro). */
+@media print { :root {
+  --bg: #FFFFFF; --surface: #FFFFFF; --ink: #261A1C; --muted: #4A3D3F; --line: #D9CDCB;
+  --accent: #7A1C1C; --accent-ink: #FFFFFF; --accent-soft: #F6E8E6; --accent-strong: #561111;
+  --free: #E3F3E7; --free-ink: #17652F; --free-line: #ACDDB8;
+  --off: #F0ECEB; --off-ink: #6D5E60;
+  --note: #FFF4E0; --note-ink: #7A4A0B;
+  --bad: #B42318; --bad-soft: #FDECEA; --bad-line: #F3B8B2;
+  --map-bg: #FFFFFF;
+  color-scheme: light }
+  body { background: #FFFFFF }
+  .st-crono-l li { break-inside: avoid }
+}
 
 * { box-sizing: border-box }
 html { padding-top: env(safe-area-inset-top, 0px); -webkit-text-size-adjust: 100% }
