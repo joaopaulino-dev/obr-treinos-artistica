@@ -43,10 +43,7 @@
     </span>
   </a>
 
-  <section class="stc" id="stCena" data-modo="res" aria-label="Super Teams do Resgate e da Artística">
-    <svg class="stc-cena" viewBox="0 0 360 180" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <!-- robozinho: a cor do corpo vem do atributo color de cada <use> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
         <g id="stRobo">
           <ellipse cx="0" cy="31" rx="17" ry="2.6" fill="#000" opacity=".15"/>
           <line x1="0" y1="-30" x2="0" y2="-22" stroke="#33414F" stroke-width="2"/>
@@ -59,58 +56,74 @@
           <rect x="-11" y="20" width="22" height="9" rx="4.5" fill="#33414F"/>
           <circle cx="-6" cy="24.5" r="2.2" fill="#CBD2D9"/><circle cx="6" cy="24.5" r="2.2" fill="#CBD2D9"/>
         </g>
-        <pattern id="stLadrilho" width="45" height="45" patternUnits="userSpaceOnUse">
-          <rect width="45" height="45" fill="#F4F6F8"/><path d="M45 0V45H0" fill="none" stroke="#D5DCE3" stroke-width="1.2"/>
-        </pattern>
-        <radialGradient id="stPrata" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#8A96A3"/></radialGradient>
-      </defs>
+  </defs></svg>
 
-      <!-- RESGATE: dois robôs de equipes diferentes se encontram na arena -->
-      <g class="sc-res">
-        <rect width="360" height="180" fill="url(#stLadrilho)"/>
-        <rect x="4" y="4" width="352" height="172" rx="6" fill="none" stroke="#5A6B7B" stroke-width="5"/>
-        <path d="M10 10h42L10 52Z" fill="#D64545"/>
-        <path d="M350 10h-42l42 42Z" fill="#2E9E5B"/>
-        <path class="r-linha" d="M8 132H112C146 132 146 74 180 74C214 74 214 132 248 132H352" fill="none" stroke="#1F2933" stroke-width="7" stroke-linecap="round"/>
-        <path d="M88 124h16v16h-16zM256 124h16v16h-16z" fill="#2E9E5B"/>
-        <g class="r-vitima"><circle cx="180" cy="57" r="8" fill="url(#stPrata)" stroke="#5A6B7B" stroke-width="1"/></g>
-        <path class="r-elo" d="M128 102Q180 40 232 102" fill="none" stroke="#7A1C1C" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"/>
-        <g transform="translate(118 100)"><g class="r-a"><use href="#stRobo" color="#E4572E"/>
-          <g class="r-selo"><circle cx="0" cy="-48" r="8.5" fill="#fff" stroke="#E4572E" stroke-width="2"/><text x="0" y="-44.5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="10" fill="#E4572E">A</text></g>
-        </g></g>
-        <g transform="translate(242 100)"><g class="r-b"><use href="#stRobo" color="#2F80ED"/>
-          <g class="r-selo"><circle cx="0" cy="-48" r="8.5" fill="#fff" stroke="#2F80ED" stroke-width="2"/><text x="0" y="-44.5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="10" fill="#2F80ED">B</text></g>
-        </g></g>
+  <section class="praia" id="praia" aria-label="João Pessoa, onde o sol nasce primeiro">
+    <div class="praia-palco">
+    <svg class="praia-cena" viewBox="0 0 360 180" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+      <rect width="360" height="180" fill="#A8DDF0"/>
+      <!-- sol nascendo primeiro -->
+      <g class="p-sol">
+        <g class="p-raios" stroke="#FFC93C" stroke-width="3.5" stroke-linecap="round">
+          <path d="M292 12v7M292 69v7M260 44h7M317 44h7M269 21l5 5M310 62l5 5M269 67l5-5M310 26l5-5"/>
+        </g>
+        <circle cx="292" cy="44" r="18" fill="#FFC93C"/>
+        <g fill="none" stroke="#B9770E" stroke-width="1.8" stroke-linecap="round"><path d="M285.5 41.5q1.5-1.6 3 0M295.5 41.5q1.5-1.6 3 0"/><path d="M286 48q6 5 12 0"/></g>
       </g>
-
-      <!-- ARTÍSTICA: três equipes no mesmo palco, tema ODS 10 -->
-      <g class="sc-art">
-        <rect width="360" height="180" fill="#2A1631"/>
-        <path class="a-luz a-luz1" d="M96 0 L58 146 H138Z" fill="#FFF3B0" opacity=".16"/>
-        <path class="a-luz a-luz2" d="M264 0 L222 146 H302Z" fill="#FFF3B0" opacity=".16"/>
-        <rect y="140" width="360" height="40" fill="#8D6240"/><rect y="140" width="360" height="5" fill="#B07A4F"/>
-        <path d="M0 0H46C40 50 52 110 40 180H0Z" fill="#7A1C1C"/><path d="M14 0C18 60 10 120 18 180M30 0C34 60 26 120 32 180" stroke="#5E1414" stroke-width="2" fill="none"/>
-        <path d="M360 0H314C320 50 308 110 320 180H360Z" fill="#7A1C1C"/><path d="M346 0C342 60 350 120 342 180M330 0C326 60 334 120 328 180" stroke="#5E1414" stroke-width="2" fill="none"/>
-        <path d="M0 0H360V12Q340 22 320 12T280 12T240 12T200 12T160 12T120 12T80 12T40 12T0 12Z" fill="#5E1414"/>
-        <g class="a-ods" transform="translate(180 31)">
-          <g class="a-ods-in">
-            <circle r="15" fill="#DD1367"/>
-            <rect x="-7.5" y="-5" width="15" height="3.2" rx="1" fill="#fff"/><rect x="-7.5" y="1.8" width="15" height="3.2" rx="1" fill="#fff"/>
-            <text y="28" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="9.5" letter-spacing="1" fill="#fff">ODS 10</text>
-          </g>
+      <!-- farol do Cabo Branco -->
+      <path d="M316 100 L322 92 H360 V100Z" fill="#7BC47F"/>
+      <path d="M334 92 L338 62 L342 92Z" fill="#fff"/>
+      <rect x="335.5" y="57" width="5" height="6" rx="1" fill="#33414F"/>
+      <circle cx="338" cy="60" r="1.8" fill="#FFC93C" class="p-luz"/>
+      <!-- mar -->
+      <rect y="100" width="360" height="80" fill="#2BA9CF"/>
+      <g class="p-onda1"><path d="M0 106q15-6 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0V116H0Z" fill="#62C6E3"/></g>
+      <!-- barquinho passando atrás do robô -->
+      <g class="p-barco"><g class="p-barco-balanca">
+        <path d="M-13 0h26l-4 5h-18Z" fill="#8D6240"/>
+        <path d="M0 0V-22L11 -2Z" fill="#fff"/><path d="M0 -22V0" stroke="#5A3A1A" stroke-width="1.4"/>
+      </g></g>
+      <!-- areia -->
+      <path d="M0 148 Q100 132 200 142 T360 138 V180 H0Z" fill="#F3D89A"/>
+      <!-- coqueiro -->
+      <path d="M46 164 C48 142 42 120 54 98" fill="none" stroke="#8D6240" stroke-width="5" stroke-linecap="round"/>
+      <g class="p-folhas" fill="#3FA463">
+        <path d="M54 98 C40 88 24 92 16 102 C30 94 42 96 54 98Z"/>
+        <path d="M54 98 C44 82 48 72 60 68 C52 78 52 88 54 98Z"/>
+        <path d="M54 98 C66 84 82 84 90 94 C78 90 66 92 54 98Z"/>
+        <path d="M54 98 C68 98 76 108 76 118 C70 108 62 102 54 98Z"/>
+      </g>
+      <!-- calor -->
+      <g class="p-calor" fill="none" stroke="#F2994A" stroke-width="2" stroke-linecap="round">
+        <path d="M168 84q4-5 0-10q-4-5 0-10"/><path d="M190 84q4-5 0-10q-4-5 0-10"/>
+      </g>
+      <!-- robô com o logo da OBR na barriga -->
+      <g class="p-robo">
+        <ellipse cx="0" cy="36" rx="20" ry="3" fill="#000" opacity=".1"/>
+        <g class="p-robo-corpo">
+          <line x1="0" y1="-30" x2="0" y2="-22" stroke="#33414F" stroke-width="2"/>
+          <circle cx="0" cy="-32" r="3" fill="#E4572E" class="p-antena"/>
+          <rect x="-15" y="-22" width="30" height="21" rx="6" fill="#fff" stroke="#33414F" stroke-width="2"/>
+          <rect x="-11.5" y="-16" width="10.5" height="6.5" rx="2.5" fill="#1F2933"/><rect x="1" y="-16" width="10.5" height="6.5" rx="2.5" fill="#1F2933"/>
+          <path d="M-1 -13h2" stroke="#1F2933" stroke-width="2"/>
+          <path d="M-4.5 -5.5q4.5 3.5 9 0" fill="none" stroke="#33414F" stroke-width="2" stroke-linecap="round"/>
+          <path class="p-suor" d="M16 -18q2.5 4 0 5.5q-2.5-1.5 0-5.5Z" fill="#62C6E3"/>
+          <rect x="-16" y="1" width="32" height="22" rx="5" fill="#7A1C1C"/>
+          <svg x="-13" y="6" width="26" height="11" viewBox="0 0 560 190" preserveAspectRatio="xMidYMin meet">
+            <image href="/assets/logo-obr-2026-branco.png" width="560" height="237"/>
+          </svg>
+          <g class="p-braco"><path d="M15 6 L25 -4" stroke="#33414F" stroke-width="4" stroke-linecap="round"/><circle cx="26" cy="-5" r="3.3" fill="#fff" stroke="#33414F" stroke-width="1.5"/></g>
+          <path d="M-15 6 L-21 15" stroke="#33414F" stroke-width="4" stroke-linecap="round"/>
+          <rect x="-11" y="23" width="22" height="9" rx="4.5" fill="#33414F"/>
+          <circle cx="-6" cy="27.5" r="2.2" fill="#CBD2D9"/><circle cx="6" cy="27.5" r="2.2" fill="#CBD2D9"/>
         </g>
-        <g fill="#FFC93C" font-size="14" font-family="sans-serif">
-          <text class="a-nota" x="78" y="118">♪</text><text class="a-nota a-n2" x="276" y="112">♫</text><text class="a-nota a-n3" x="150" y="96">♪</text>
-        </g>
-        <g transform="translate(116 110)"><g class="a-r1"><g class="a-danca"><use href="#stRobo" color="#E4572E"/></g></g></g>
-        <g transform="translate(180 110)"><g class="a-r2"><g class="a-danca"><use href="#stRobo" color="#3FA463"/></g></g></g>
-        <g transform="translate(244 110)"><g class="a-r3"><g class="a-danca"><use href="#stRobo" color="#2F80ED"/></g></g></g>
       </g>
     </svg>
-    <div class="stc-txt">
-      <span class="stc-tag"><span id="stcTag">Super Teams · Resgate</span><span class="stc-dots" aria-hidden="true"><i data-m="res"></i><i data-m="art"></i></span></span>
-      <strong class="stc-tit" id="stcTit">Dois robôs, uma missão 🤝</strong>
-      <p class="stc-frase" id="stcFrase" aria-live="polite">Equipes diferentes, um só time: N1 e N2 misturados.</p>
+    <pre class="praia-code" id="praiaCode" aria-hidden="true"><code id="praiaCodeTxt"></code></pre>
+    </div>
+    <div class="praia-txt">
+      <strong class="praia-tit">Onde o sol nasce primeiro ☀️</strong>
+      <p class="praia-frase" id="praiaFrase" aria-live="polite">Calor de 31°C lá fora e 100% de foco na arena!</p>
     </div>
   </section>
 
@@ -410,45 +423,50 @@
   intro.addEventListener("animationend", (e) => { if (e.animationName === "intro-sai") intro.remove(); });
   try { sessionStorage.setItem("obr-intro", "1"); } catch (e) {}
 
-  // Cena do Super Teams: alterna Resgate e Artística; tocar troca na hora.
+  // Cena da praia: frases alternando; tocar faz o robô pular e passa a frase.
   (() => {
-    const cena = document.getElementById("stCena");
-    const tag = document.getElementById("stcTag"), tit = document.getElementById("stcTit"), frase = document.getElementById("stcFrase");
-    const MODOS = {
-      res: { tag: "Super Teams · Resgate", tit: "Dois robôs, uma missão 🤝", frases: [
-        "Equipes diferentes, um só time: N1 e N2 misturados.",
-        "Robô A guia, robô B resgata. Uma rodada de 8 minutos.",
-        "Sem caráter classificatório: o que vale é a parceria.",
-        "Regras completas em Materiais › Resgate › Super Teams.",
-      ] },
-      art: { tag: "Super Teams · Artística", tit: "Um palco, várias equipes 🎭", frases: [
-        "Tema ODS 10: Redução das Desigualdades.",
-        "Times sorteados: quem era rival vira parceiro.",
-        "Pouco tempo para criar juntos. Criatividade em equipe!",
-        "Horários de apresentação em Super Teams › Cronograma.",
-      ] },
-    };
-    const pos = { res: 0, art: 0 };
-    let modo = "res", tique = 0, t = 0;
-    const escreve = (fn) => { frase.classList.add("troca"); setTimeout(() => { fn(); frase.classList.remove("troca"); }, 300); };
-    const mostrar = (m) => {
-      modo = m; cena.dataset.modo = m;
-      const M = MODOS[m];
-      escreve(() => { tag.textContent = M.tag; tit.textContent = M.tit; frase.textContent = M.frases[pos[m]]; });
-    };
-    const proxFrase = () => { const M = MODOS[modo]; pos[modo] = (pos[modo] + 1) % M.frases.length; escreve(() => { frase.textContent = M.frases[pos[modo]]; }); };
-    const outro = () => (modo === "res" ? "art" : "res");
-    const passo = () => { tique++; if (tique % 2) proxFrase(); else { pos[modo] = (pos[modo] + 1) % MODOS[modo].frases.length; mostrar(outro()); } };
+    const praia = document.getElementById("praia"), el = document.getElementById("praiaFrase");
+    const FRASES = [
+      "Calor de 31°C lá fora e 100% de foco na arena!",
+      "Robô bom é robô hidratado. Equipe também: bebe água! 💧",
+      "Aqui o sol nasce primeiro nas Américas… e os robôs acordam cedo 🤖",
+      "Sensor calibrado, protetor solar passado. Bora!",
+      "Brisa do mar não vale como desculpa pra seguidor de linha 🌊",
+    ];
+    // Abertura: "programa" digitado, depois o sol nasce.
+    const code = document.getElementById("praiaCodeTxt");
+    const COD = [["if", "k"], [" (", ""], ["joaoPessoa", "v"], [" == ", ""], ["true", "b"], [") {\n  ", ""], ["sol", "v"], [".nascer(", ""], ["\"primeiro\"", "s"],
+      [");\n  ", ""], ["robo", "v"], [".oculos = ", ""], ["true", "b"], [";\n}", ""]];
     const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const ciclo = () => { clearInterval(t); tique = 0; if (!reduz) t = setInterval(passo, 4500); };
-    cena.addEventListener("click", () => { pos[modo] = (pos[modo] + 1) % MODOS[modo].frases.length; mostrar(outro()); ciclo(); });
-    // Só começa depois que a abertura sai, para ninguém perder a chegada dos robôs.
-    const comecar = () => { cena.classList.add("rodando"); ciclo(); };
-    const abrindo = () => { const i = document.getElementById("intro"); if (!i) return false;
-      const cs = getComputedStyle(i); return cs.display !== "none" && cs.visibility !== "hidden" && !i.classList.contains("fora"); };
-    const t0 = Date.now();
-    const esperar = () => (abrindo() && Date.now() - t0 < 6000 ? setTimeout(esperar, 300) : setTimeout(comecar, 200));
-    esperar();
+    const comecar = () => praia.classList.add("rodando");
+    if (reduz) comecar();
+    else {
+      const chars = COD.flatMap(([t, c]) => [...t].map((ch) => [ch, c]));
+      let k = 0, span = null, cls = null;
+      const digita = () => {
+        if (k >= chars.length) { setTimeout(comecar, 900); return; }
+        const [ch, c] = chars[k++];
+        if (c !== cls || !span) { span = document.createElement("span"); if (c) span.className = c; code.appendChild(span); cls = c; }
+        span.textContent += ch;
+        setTimeout(digita, ch === "\n" ? 160 : 38);
+      };
+      const intro = () => { const i = document.getElementById("intro"); if (!i) return false;
+        const cs = getComputedStyle(i); return cs.display !== "none" && cs.visibility !== "hidden" && !i.classList.contains("fora"); };
+      const t0 = Date.now();
+      const esperar = () => intro() && Date.now() - t0 < 6000 ? setTimeout(esperar, 300) : setTimeout(digita, 300);
+      esperar();
+    }
+    let i = 0, t = 0;
+    const prox = () => {
+      el.classList.add("troca");
+      setTimeout(() => { i = (i + 1) % FRASES.length; el.textContent = FRASES[i]; el.classList.remove("troca"); }, 350);
+    };
+    const ciclo = () => { clearInterval(t); t = setInterval(prox, 5000); };
+    praia.addEventListener("click", () => {
+      praia.classList.remove("pula"); void praia.offsetWidth; praia.classList.add("pula");
+      prox(); ciclo();
+    });
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) ciclo();
   })();
 
   // Abas Artística / Resgate, lembradas pelo endereço (#resgate).

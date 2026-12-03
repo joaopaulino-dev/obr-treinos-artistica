@@ -656,52 +656,50 @@ html.embed #adminSair, html.embed #agendaSair { display: none }
 .rk-topo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
 .tag-at { display: inline-block; vertical-align: 2px; margin-left: 6px; font-family: var(--font-b, inherit); font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; background: #1f7a3a; color: #fff }
 
-/* Cena do Super Teams na tela inicial (alterna Resgate e Artística) */
-.stc { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--surface); margin-bottom: 14px; cursor: pointer; -webkit-tap-highlight-color: transparent }
-.stc-cena { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1 }
-.stc[data-modo="res"] .sc-art, .stc[data-modo="art"] .sc-res { display: none }
-.stc-txt { padding: 10px 14px 12px; display: grid; gap: 2px; border-top: 1px solid var(--line) }
-.stc-tag { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent) }
-.stc-dots { display: inline-flex; gap: 5px }
-.stc-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); transition: background .3s, width .3s }
-.stc[data-modo="res"] .stc-dots [data-m="res"], .stc[data-modo="art"] .stc-dots [data-m="art"] { background: var(--accent); width: 16px; border-radius: 4px }
-.stc-tit { font-family: var(--font-d); font-size: 18px; line-height: 1.2 }
-.stc-frase { margin: 0; font-size: 13.5px; color: var(--muted); min-height: 1.45em; transition: opacity .3s, transform .3s }
-.stc-frase.troca { opacity: 0; transform: translateY(4px) }
-.stc svg * { transform-box: fill-box }
-/* Resgate: a linha se desenha, A e B chegam de lados opostos, o elo aparece */
-.stc.rodando .r-linha { stroke-dasharray: 420; animation: st-traca 1.4s ease-out both }
-.stc.rodando .r-a { animation: st-esq 1.1s cubic-bezier(.25, 1.2, .45, 1) .5s both, st-quica 1.1s ease-in-out 2.4s infinite }
-.stc.rodando .r-b { animation: st-dir 1.1s cubic-bezier(.25, 1.2, .45, 1) .7s both, st-quica 1.1s ease-in-out 2.95s infinite }
-.stc.rodando .r-selo { animation: st-pop .45s cubic-bezier(.3, 1.6, .5, 1) 1.7s both }
-.stc.rodando .r-elo { animation: st-surge .5s ease-out 2s both, st-flui 1s linear 2s infinite }
-.stc.rodando .r-vitima { animation: st-pop .5s cubic-bezier(.3, 1.6, .5, 1) 2.2s both, st-brilha 1.6s ease-in-out 2.7s infinite }
-/* Artística: as luzes varrem o palco, três equipes entram e dançam juntas */
-.a-luz1 { transform-origin: 50% 0; animation: st-varre 4s ease-in-out infinite }
-.a-luz2 { transform-origin: 50% 0; animation: st-varre 4s ease-in-out -2s infinite }
-.stc.rodando .a-r1 { animation: st-esq 1s cubic-bezier(.25, 1.2, .45, 1) .2s both }
-.stc.rodando .a-r2 { animation: st-desce 1s cubic-bezier(.25, 1.3, .45, 1) .5s both }
-.stc.rodando .a-r3 { animation: st-dir 1s cubic-bezier(.25, 1.2, .45, 1) .8s both }
-.stc.rodando .a-danca { animation: st-danca .9s ease-in-out 1.9s infinite }
-.stc.rodando .a-r2 .a-danca { animation-delay: 2.2s }
-.stc.rodando .a-r3 .a-danca { animation-delay: 2.5s }
-.stc.rodando .a-ods-in { animation: st-pop .55s cubic-bezier(.3, 1.6, .5, 1) 1.6s both }
-.a-nota { opacity: 0 }
-.stc.rodando .a-nota { animation: st-nota 2.4s ease-in 2s infinite }
-.stc.rodando .a-n2 { animation-delay: 2.8s } .stc.rodando .a-n3 { animation-delay: 3.6s }
-@keyframes st-traca { from { stroke-dashoffset: 420 } to { stroke-dashoffset: 0 } }
-@keyframes st-esq { from { transform: translateX(-190px) } to { transform: none } }
-@keyframes st-dir { from { transform: translateX(190px) } to { transform: none } }
-@keyframes st-desce { from { transform: translateY(-150px) } to { transform: none } }
-@keyframes st-quica { 50% { transform: translateY(-3px) } }
-@keyframes st-pop { from { opacity: 0; transform: scale(.2) } to { opacity: 1; transform: none } }
-@keyframes st-surge { from { opacity: 0 } to { opacity: 1 } }
-@keyframes st-flui { to { stroke-dashoffset: -12 } }
-@keyframes st-brilha { 50% { transform: scale(1.18) } }
-@keyframes st-varre { 0%, 100% { transform: rotate(-9deg) } 50% { transform: rotate(9deg) } }
-@keyframes st-danca { 0%, 100% { transform: none } 25% { transform: translateY(-7px) rotate(-7deg) } 75% { transform: translateY(-7px) rotate(7deg) } }
-@keyframes st-nota { 0% { opacity: 0; transform: translateY(0) } 20% { opacity: 1 } 100% { opacity: 0; transform: translateY(-34px) } }
-@media (prefers-reduced-motion: reduce) { .stc svg *, .stc-frase { animation: none !important; transition: none } .a-nota { opacity: 1 } }
+/* Cena de praia da tela inicial (abre com um if de código) */
+.praia { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--surface); margin-bottom: 14px; cursor: pointer; -webkit-tap-highlight-color: transparent }
+.praia-palco { position: relative }
+.praia-cena { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1 }
+.praia-code { position: absolute; inset: 0; margin: 0; padding: 0 22px; display: flex; align-items: center; background: #1B1F27; color: #E6E6E6;
+  font: 500 clamp(13px, 3.8vw, 17px)/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; white-space: pre; transition: opacity .5s ease, visibility .5s }
+.praia-code code { font: inherit }
+.praia-code .k { color: #FF7AB2 } .praia-code .v { color: #7FD8F7 } .praia-code .s { color: #FFC93C } .praia-code .b { color: #A3E07A }
+.praia-code code::after { content: ""; display: inline-block; width: .55em; height: 1.1em; margin-left: 2px; background: #FFC93C; vertical-align: -.18em; animation: p-pisca 1s steps(1) infinite }
+.praia.rodando .praia-code { opacity: 0; visibility: hidden }
+.praia-txt { padding: 10px 14px 12px; display: grid; gap: 2px; border-top: 1px solid var(--line) }
+.praia-tag { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent) }
+.praia-tit { font-family: var(--font-d); font-size: 18px; line-height: 1.2 }
+.praia-frase { margin: 0; font-size: 13.5px; color: var(--muted); min-height: 1.45em; transition: opacity .35s, transform .35s }
+.praia-frase.troca { opacity: 0; transform: translateY(4px) }
+.praia svg * { transform-box: fill-box }
+.p-sol { transform: translateY(80px); opacity: 0 }
+.praia.rodando .p-sol { animation: p-nasce 1.6s cubic-bezier(.2, .8, .2, 1) forwards }
+.p-raios { transform-origin: 292px 44px; transform-box: view-box !important; animation: p-gira 20s linear infinite }
+.p-calor path { animation: p-calor 2.6s ease-in infinite } .p-calor path:nth-child(2) { animation-delay: 1.3s }
+.p-luz { animation: p-pisca 1.6s ease-in-out infinite }
+.p-onda1 { animation: p-onda 6s linear infinite }
+.p-folhas { transform-origin: 54px 98px; transform-box: view-box !important; animation: p-balanca 3.4s ease-in-out infinite }
+.p-robo { transform: translate(180px, 126px) }
+.p-robo-corpo { animation: p-quica 1.2s ease-in-out infinite }
+.p-braco { transform-origin: 15px 6px; transform-box: view-box !important; animation: p-acena 1s ease-in-out infinite }
+.p-antena { animation: p-pisca 1.2s ease-in-out infinite }
+.p-suor { animation: p-suor 1.8s ease-in infinite }
+.praia.pula .p-robo-corpo { animation: p-pula .7s cubic-bezier(.3, 1.4, .5, 1) }
+@keyframes p-gira { to { transform: rotate(360deg) } }
+@keyframes p-nasce { from { transform: translateY(80px); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes p-calor { 0% { transform: translateY(6px); opacity: 0 } 40% { opacity: .8 } 100% { transform: translateY(-14px); opacity: 0 } }
+@keyframes p-pisca { 50% { opacity: .3 } }
+@keyframes p-onda { from { transform: translateX(0) } to { transform: translateX(-60px) } }
+@keyframes p-balanca { 50% { transform: rotate(4deg) } }
+@keyframes p-quica { 50% { transform: translateY(-3px) } }
+@keyframes p-acena { 50% { transform: rotate(-28deg) } }
+@keyframes p-suor { 0% { transform: translateY(0); opacity: 0 } 20% { opacity: 1 } 100% { transform: translateY(14px); opacity: 0 } }
+@keyframes p-pula { 0% { transform: none } 40% { transform: translateY(-22px) rotate(-8deg) } 100% { transform: none } }
+@media (prefers-reduced-motion: reduce) { .praia svg *, .praia-frase { animation: none !important; transition: none } .p-sol { transform: none; opacity: 1 } .praia-code { display: none } }
+.p-barco { animation: p-barco 22s linear infinite }
+.p-barco-balanca { animation: p-boia 2.4s ease-in-out infinite }
+@keyframes p-barco { from { transform: translate(-30px, 116px) } to { transform: translate(390px, 116px) } }
+@keyframes p-boia { 50% { transform: translateY(-1.5px) rotate(-3deg) } }
 
 /* Cronograma das apresentações do Super Teams */
 .st-crono-l { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px }
